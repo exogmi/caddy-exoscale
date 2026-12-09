@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 ARG CADDY_VERSION=2.11.8
 # Compile natively on the builder; BuildKit supplies the target architecture.
-FROM --platform=$BUILDPLATFORM golang:1.27.3-trixie AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
